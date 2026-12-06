@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MENFIND | Men's Fashion Catalog</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f7f5;
+            color: #222;
+        }
+
+        header {
+            padding: 35px 20px;
+            text-align: center;
+            background: #171717;
+            color: white;
+        }
+
+        header h1 {
+            letter-spacing: 5px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 25px 18px;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .category {
+            padding: 35px 15px;
+            background: white;
+            border-radius: 12px;
+            text-align: center;
+            text-decoration: none;
+            color: #222;
+            border: 1px solid #eee;
+        }
+
+        .category:hover {
+            background: #ecece8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>MENFIND</h1>
+        <p>Curated Finds for Men</p>
+    </header>
+
+    <main class="container">
+        <h2>Explore Categories</h2>
+        <p>Find your style. Find your essentials.</p>
+
+        <div class="categories">
+            <a class="category" href="#">
+                <h3>👕 Baju</h3>
+                <p>Kemeja, kaos, polo</p>
+            </a>
+
+            <a class="category" href="#">
+                <h3>👟 Sepatu</h3>
+                <p>Running, sneakers</p>
+            </a>
+
+            <a class="category" href="#">
+                <h3>🧥 Outerwear</h3>
+                <p>Hoodie, jaket</p>
+            </a>
+
+            <a class="category" href="#">
+                <h3>👖 Celana</h3>
+                <p>Jeans, cargo, chino</p>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        MENFIND © 2026
+        <p>Independent men's fashion product catalog.</p>
+    </footer>
+
+</body>
+</html>
