@@ -4,102 +4,535 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MENFIND | Men's Fashion Catalog</title>
+
+    <title>MENFIND — Curated Finds for Men</title>
+    <meta name="description" content="Discover curated men's fashion, streetwear, sneakers and everyday essentials.">
+    <meta name="theme-color" content="#111111">
+
     <style>
+        :root {
+            --bg: #111111;
+            --panel: #1c1c1c;
+            --panel-hover: #292929;
+            --text: #f5f5f5;
+            --muted: #999999;
+            --accent: #b9f542;
+            --border: #303030;
+        }
+
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f7f7f5;
-            color: #222;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
         }
 
-        header {
-            padding: 35px 20px;
-            text-align: center;
-            background: #171717;
-            color: white;
-        }
-
-        header h1 {
-            letter-spacing: 5px;
+        a {
+            color: inherit;
+            text-decoration: none;
         }
 
         .container {
-            max-width: 900px;
+            width: min(1100px, 90%);
             margin: auto;
-            padding: 25px 18px;
         }
 
-        .categories {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
+        /* NAVIGATION */
+
+        nav {
+            height: 76px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 27px;
+            font-size: 13px;
+            color: #cccccc;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 90px 0 75px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 8vw, 82px);
+            line-height: 0.98;
+            letter-spacing: -4px;
+            font-weight: 900;
+            max-width: 850px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-description {
+            color: var(--muted);
+            max-width: 480px;
+            margin-top: 25px;
+            font-size: 15px;
+        }
+
+        .hero-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 45px;
             gap: 15px;
         }
 
-        .category {
-            padding: 35px 15px;
-            background: white;
-            border-radius: 12px;
-            text-align: center;
-            text-decoration: none;
-            color: #222;
-            border: 1px solid #eee;
+        .hero-tag {
+            border: 1px solid #454545;
+            border-radius: 30px;
+            padding: 9px 17px;
+            color: #cccccc;
+            font-size: 11px;
+            letter-spacing: 1px;
         }
 
-        .category:hover {
-            background: #ecece8;
+        .hero-number {
+            font-size: 12px;
+            color: var(--muted);
         }
+
+        /* SECTION */
+
+        section {
+            padding: 65px 0;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            gap: 15px;
+        }
+
+        .section-heading h2 {
+            font-size: 29px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .section-heading p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .section-label {
+            color: var(--accent);
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            margin: 25px 0 30px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: var(--panel);
+            color: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px 18px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+        }
+
+        .search-box input::placeholder {
+            color: #777777;
+        }
+
+        /* CATEGORY GRID */
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .category-card {
+            min-height: 180px;
+            padding: 25px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card:hover {
+            background: var(--panel-hover);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .category-number {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .category-card h3 {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .category-card p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .category-arrow {
+            position: absolute;
+            right: 23px;
+            bottom: 25px;
+            font-size: 25px;
+            color: var(--accent);
+        }
+
+        /* DIRECTORY */
+
+        .directory-list {
+            border-top: 1px solid var(--border);
+        }
+
+        .directory-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 23px 10px;
+            border-bottom: 1px solid var(--border);
+            transition: 0.2s;
+        }
+
+        .directory-item:hover {
+            background: var(--panel);
+            padding-left: 18px;
+        }
+
+        .directory-item h3 {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .directory-item p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .directory-arrow {
+            color: var(--accent);
+            font-size: 20px;
+        }
+
+        /* FOOTER */
 
         footer {
-            text-align: center;
-            padding: 30px;
-            color: #777;
-            font-size: 13px;
+            border-top: 1px solid var(--border);
+            padding: 35px 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-brand {
+            color: white;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            nav {
+                height: 65px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .nav-links {
+                gap: 13px;
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 65px 0 55px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .hero-description {
+                font-size: 13px;
+            }
+
+            .category-card {
+                min-height: 145px;
+                padding: 17px;
+            }
+
+            .category-card h3 {
+                font-size: 20px;
+            }
+
+            .category-arrow {
+                right: 15px;
+                bottom: 15px;
+            }
+
+            .section-heading h2 {
+                font-size: 23px;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <header>
-        <h1>MENFIND</h1>
-        <p>Curated Finds for Men</p>
+    <!-- NAVIGATION -->
+    <nav class="container">
+        <a href="#" class="logo">MENFIND<span>.</span></a>
+
+        <div class="nav-links">
+            <a href="#categories">Categories</a>
+            <a href="#directory">Directory</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero container">
+        <div class="eyebrow">MEN'S FASHION DIRECTORY / 2026</div>
+
+        <h1>
+            FIND YOUR<br>
+            <span>OWN STYLE.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover curated fashion finds, everyday essentials,
+            and interesting products from different brands.
+            All in one place.
+        </p>
+
+        <div class="hero-bottom">
+            <span class="hero-tag">CURATED FOR MEN</span>
+            <span class="hero-number">EST. 2026 — INDONESIA</span>
+        </div>
     </header>
 
+    <!-- CATEGORIES -->
     <main class="container">
-        <h2>Explore Categories</h2>
-        <p>Find your style. Find your essentials.</p>
 
-        <div class="categories">
-            <a class="category" href="#">
-                <h3>👕 Baju</h3>
-                <p>Kemeja, kaos, polo</p>
-            </a>
+        <section id="categories">
+            <div class="section-heading">
+                <div>
+                    <div class="section-label">EXPLORE</div>
+                    <h2>Find Your Category.</h2>
+                </div>
+                <p>01 / 04</p>
+            </div>
 
-            <a class="category" href="#">
-                <h3>👟 Sepatu</h3>
-                <p>Running, sneakers</p>
-            </a>
+            <div class="search-box">
+                <input
+                    type="search"
+                    id="categorySearch"
+                    placeholder="Search categories..."
+                    aria-label="Search categories"
+                >
+            </div>
 
-            <a class="category" href="#">
-                <h3>🧥 Outerwear</h3>
-                <p>Hoodie, jaket</p>
-            </a>
+            <div class="category-grid">
 
-            <a class="category" href="#">
-                <h3>👖 Celana</h3>
-                <p>Jeans, cargo, chino</p>
-            </a>
-        </div>
+                <a href="#clothing" class="category-card"
+                   data-search="baju clothing kemeja kaos polo shirt">
+                    <span class="category-number">01 / CLOTHING</span>
+                    <div>
+                        <h3>Baju & Shirts</h3>
+                        <p>Tees, shirts, polo & more</p>
+                    </div>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="#footwear" class="category-card"
+                   data-search="sepatu footwear sneakers running shoes">
+                    <span class="category-number">02 / FOOTWEAR</span>
+                    <div>
+                        <h3>Shoes & Sneakers</h3>
+                        <p>Running, casual & streetwear</p>
+                    </div>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="#outerwear" class="category-card"
+                   data-search="outerwear hoodie jaket sweater">
+                    <span class="category-number">03 / OUTERWEAR</span>
+                    <div>
+                        <h3>Hoodies & Jackets</h3>
+                        <p>Hoodies, jackets & sweaters</p>
+                    </div>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="#bottoms" class="category-card"
+                   data-search="celana bottoms jeans cargo chino trousers">
+                    <span class="category-number">04 / BOTTOMS</span>
+                    <div>
+                        <h3>Pants & Bottoms</h3>
+                        <p>Jeans, cargo & trousers</p>
+                    </div>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- BRAND DIRECTORY -->
+        <section id="directory">
+            <div class="section-heading">
+                <div>
+                    <div class="section-label">THE DIRECTORY</div>
+                    <h2>Explore the Finds.</h2>
+                </div>
+                <p>BRAND INDEX</p>
+            </div>
+
+            <div class="directory-list">
+
+                <div class="directory-item" id="clothing">
+                    <div>
+                        <h3>Clothing Directory</h3>
+                        <p>Discover shirts, tees and everyday wear.</p>
+                    </div>
+                    <span class="directory-arrow">↗</span>
+                </div>
+
+                <div class="directory-item" id="footwear">
+                    <div>
+                        <h3>Footwear Directory</h3>
+                        <p>Discover sneakers and running shoes.</p>
+                    </div>
+                    <span class="directory-arrow">↗</span>
+                </div>
+
+                <div class="directory-item" id="outerwear">
+                    <div>
+                        <h3>Outerwear Directory</h3>
+                        <p>Discover hoodies, jackets and sweaters.</p>
+                    </div>
+                    <span class="directory-arrow">↗</span>
+                </div>
+
+                <div class="directory-item" id="bottoms">
+                    <div>
+                        <h3>Bottoms Directory</h3>
+                        <p>Discover jeans, cargo and trousers.</p>
+                    </div>
+                    <span class="directory-arrow">↗</span>
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
+    <!-- FOOTER -->
     <footer>
-        MENFIND © 2026
-        <p>Independent men's fashion product catalog.</p>
+        <div class="container footer-content">
+            <div>
+                <div class="footer-brand">MENFIND.</div>
+                <p>Curated finds for men.</p>
+            </div>
+
+            <p>© 2026 MENFIND. Independent product directory.</p>
+        </div>
     </footer>
+
+    <script>
+        const searchInput = document.getElementById("categorySearch");
+        const cards = document.querySelectorAll(".category-card");
+
+        searchInput.addEventListener("input", function () {
+            const keyword = this.value.toLowerCase().trim();
+
+            cards.forEach(function (card) {
+                const content = card.dataset.search.toLowerCase();
+                card.classList.toggle(
+                    "hidden",
+                    !content.includes(keyword)
+                );
+            });
+        });
+    </script>
 
 </body>
 </html>
