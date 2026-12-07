@@ -6,6 +6,7 @@ a{color:inherit;text-decoration:none}
 nav{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
 .logo{font-size:25px;font-weight:900;letter-spacing:3px}.logo span,.eyebrow{color:var(--accent)}
 .back{font-size:13px;color:var(--muted)}
+.back:hover{color:var(--accent)}
 .hero-cover{position:relative;isolation:isolate;overflow:hidden;min-height:310px;margin:30px auto 0;border:1px solid #383838;border-radius:12px;padding:34px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(110deg,#202020 0%,#171717 50%,#30352a 100%)}
 .hero-cover:before{content:"";position:absolute;z-index:-1;width:340px;height:340px;right:8%;top:-90px;border:1px solid #b9f54255;border-radius:50%;box-shadow:0 0 0 35px #b9f5420b,0 0 0 75px #b9f54208}
 .hero-cover:after{content:attr(data-art);position:absolute;z-index:-1;right:7%;top:25px;font-size:clamp(72px,15vw,170px);font-weight:900;letter-spacing:-12px;color:#ffffff0b;line-height:1}
@@ -15,16 +16,21 @@ h1{font-size:clamp(38px,7vw,70px);line-height:.98;letter-spacing:-3px;max-width:
 main{padding:42px 0 80px}
 .section-top{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}
 h2{font-size:23px}.section-top p,.muted{color:var(--muted);font-size:12px}
-.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.product-card{border:1px solid var(--line);background:var(--panel);border-radius:10px;overflow:hidden}
-.photo-slot{aspect-ratio:4/5;background:radial-gradient(circle at 50% 35%,#444 0,#252525 42%,#171717 75%);display:flex;align-items:center;justify-content:center;color:#aaa;text-align:center;padding:20px;font-size:12px;letter-spacing:2px}
-.product-info{padding:17px}.product-info h3{font-size:16px;margin-bottom:4px}.product-info p{font-size:12px;color:var(--muted)}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),320px));gap:18px}
+.product-card{border:1px solid var(--line);background:var(--panel);border-radius:10px;overflow:hidden;transition:border-color .2s,transform .2s}
+.product-card:hover{border-color:#646f43;transform:translateY(-3px)}
+.photo-slot{aspect-ratio:4/5;background:radial-gradient(circle at 50% 35%,#444 0,#252525 42%,#171717 75%);display:flex;align-items:center;justify-content:center;color:#aaa;text-align:center;padding:20px;font-size:12px;letter-spacing:2px;overflow:hidden}
+.photo-slot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.product-card:hover .photo-slot img{transform:scale(1.035)}
+.photo-slot:has(img){padding:0}
+.product-info{padding:17px}
+.product-info h3{font-size:16px;margin-bottom:4px}
+.product-info p{font-size:12px;color:var(--muted)}
+.product-brand{font-size:10px!important;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)!important;margin-bottom:5px}
+.product-price{font-size:15px!important;color:var(--text)!important;font-weight:bold;margin-top:8px}
+.product-link{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;padding:9px 13px;background:var(--accent);color:#111;border-radius:5px;font-size:11px;font-weight:800;letter-spacing:1px;transition:background .2s}
+.product-link:hover{background:#d0ff69}
 .photo-tip{margin-top:22px;padding:17px;border:1px dashed #454545;border-radius:8px;color:var(--muted);font-size:13px}
 footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}
-@media(max-width:650px){.hero-cover{min-height:250px;padding:23px}.product-grid{grid-template-columns:repeat(2,1fr)}.product-info{padding:12px}.product-info h3{font-size:14px}}
-@media(max-width:420px){.product-grid{grid-template-columns:1fr 1fr}.photo-slot{aspect-ratio:3/4}}
-
-/* Product photos & affiliate button */
-.photo-slot img{width:100%;height:100%;object-fit:cover;display:block}
-.photo-slot:has(img){padding:0}
-.product-info a{display:inline-block;margin-top:10px;font-size:12px;letter-spacing:1px;text-decoration:underline}
+@media(max-width:650px){.hero-cover{min-height:250px;padding:23px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-info{padding:12px}.product-info h3{font-size:14px}.product-link{width:100%;padding:10px 8px}}
+@media(max-width:420px){.product-grid{grid-template-columns:1fr 1fr}.photo-slot{aspect-ratio:3/4}.product-info p{font-size:11px}}
