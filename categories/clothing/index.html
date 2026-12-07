@@ -25,37 +25,57 @@
       <p class="eyebrow">THE FIRST DROP</p>
       <h2>Kemeja Pilihan.</h2>
     </div>
-    <p>01 PRODUCT SLOT</p>
+    <p>ONE PHOTO = ONE PRODUCT LINK</p>
   </div>
 
   <div class="product-grid">
     <!--
-      TEMPLATE PRODUK BERIKUTNYA:
-      Salin satu blok article ini untuk menambah produk.
-      Simpan foto di assets/img/clothing/ lalu isi nama file dan link affiliate.
+      TEMPLATE SATU PRODUK — SALIN SELURUH BLOK ARTICLE UNTUK PRODUK BARU.
+
+      Aturan:
+      1. Satu article hanya untuk SATU produk.
+      2. Ganti nama-foto.jpg dengan nama foto produk yang di-upload ke assets/img/clothing/.
+      3. Ganti LINK-SHOPEE-PRODUK-INI dengan link affiliate milik produk tersebut.
+      4. Link pada foto dan tombol harus sama.
+      5. Ubah nama brand, nama produk, dan harga.
+
       <article class="product-card">
-        <div class="photo-slot">
-          <img src="../../assets/img/clothing/nama-foto.jpg" alt="Nama kemeja">
-        </div>
+        <a class="product-image-link"
+           href="LINK-SHOPEE-PRODUK-INI"
+           target="_blank"
+           rel="noopener sponsored"
+           aria-label="Lihat Nama Produk di Shopee">
+          <div class="photo-slot">
+            <img src="../../assets/img/clothing/nama-foto.jpg"
+                 alt="Nama Produk">
+          </div>
+        </a>
+
         <div class="product-info">
-          <p class="product-brand">Nama Brand</p>
-          <h3>Nama Produk</h3>
+          <p class="product-brand">NAMA BRAND</p>
+          <h3>NAMA PRODUK</h3>
           <p class="product-price">Rp129.000</p>
-          <a class="product-link" href="LINK-AFFILIATE" target="_blank" rel="noopener sponsored">LIHAT PRODUK ↗</a>
+          <a class="product-link"
+             href="LINK-SHOPEE-PRODUK-INI"
+             target="_blank"
+             rel="noopener sponsored">
+            LIHAT PRODUK ↗
+          </a>
         </div>
       </article>
     -->
+
     <article class="product-card">
       <div class="photo-slot">FOTO KEMEJA PERTAMA</div>
       <div class="product-info">
         <p class="product-brand">MENFIND SELECTION</p>
         <h3>Produk pilihan segera hadir</h3>
-        <p>Slot ini akan diisi setelah kita memilih kemeja pertama.</p>
+        <p>Slot pertama menunggu foto dan link produk pilihanmu.</p>
       </div>
     </article>
   </div>
 
-  <p class="photo-tip">KURASI PERTAMA: Kita mulai dari satu kemeja pilihan. Foto, nama produk, harga, dan tombol affiliate akan ditampilkan di kartu ini setelah datanya siap.</p>
+  <p class="photo-tip"><strong>ATURAN MENFIND:</strong> Satu kartu = satu foto + satu produk + satu link affiliate. Foto dan tombol pada kartu yang sama akan membuka link Shopee produk tersebut. Untuk menambah produk, salin satu blok <code>article</code> pada template di kode halaman ini.</p>
 </main>
 
 <footer><div class="container">© 2026 MENFIND. Curated finds for men.</div></footer>
